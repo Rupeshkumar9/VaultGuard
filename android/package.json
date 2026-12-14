@@ -1,0 +1,17 @@
+{
+  "name": "vaultguard-android",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync": "cap sync android",
+    "open": "cap open android",
+    "run": "cap run android",
+    "build": "npm --prefix ../client run build:android && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  }
+}

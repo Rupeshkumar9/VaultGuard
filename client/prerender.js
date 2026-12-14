@@ -3,7 +3,7 @@ import path from 'path';
 import process from 'node:process';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { build } from 'vite';
-import { parseMarkdownDocument } from './src/utils/frontmatter.js';
+import { readAllBlogPosts } from './blogContentLoader.js';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(currentDir, 'dist');
@@ -31,35 +31,6 @@ function serializeJsonForHtml(data) {
 
 function rewriteAssetPathsForSubdir(html) {
   return html.replace(/(href|src)=["']\.\/(assets\/[^"']+)["']/g, '$1="/$2"');
-}
-
-function readAllBlogPosts() {
-  if (!fs.existsSync(blogContentDir)) return [];
-
-  return fs
-    .readdirSync(blogContentDir)
-    .filter((fileName) => fileName.endsWith('.md'))
-    .sort()
-    .map((fileName) => {
-      const raw = fs.readFileSync(path.join(blogContentDir, fileName), 'utf-8');
-      const { meta, body } = parseMarkdownDocument(raw);
-      const fallbackSlug = fileName.replace(/\.md$/, '');
-      return {
-        fileName,
-        slug: String(meta.slug || fallbackSlug),
-        title: String(meta.title || fallbackSlug),
-        summary: String(meta.summary || ''),
-        topicId: String(meta.topicId || 'security-guides'),
-        badge: String(meta.badge || 'JOURNAL'),
-        eyebrow: String(meta.eyebrow || 'ARTICLE'),
-        ctaLabel: String(meta.ctaLabel || 'Read article'),
-        readTime: String(meta.readTime || '4 min read'),
-        iconKey: String(meta.iconKey || 'iconShieldCover'),
-        publishedAt: String(meta.publishedAt || '2026-01-01'),
-        featured: Boolean(meta.featured),
-        body,
-      };
-    });
 }
 
 function injectIntoTemplate(template, { html, meta }, { rewriteRootAssets, initialPost }) {
@@ -111,7 +82,7 @@ async function runPrerender() {
     console.log(`🧩 Created CSR shell -> dist/${shell.outFile}`);
   }
 
-  const blogPosts = readAllBlogPosts();
+  const blogPosts = readAllBlogPosts(blogContentDir);
   const ssgTargets = [
     { route: '/', outFile: 'index.html', rewriteRootAssets: true, initialPost: null },
     { route: '/blog', outFile: 'blog/index.html', rewriteRootAssets: true, initialPost: null },

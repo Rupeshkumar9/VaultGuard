@@ -4,7 +4,7 @@ title: What's changing in VaultGuard
 summary: A clear place for release notes, workflow improvements, and new capabilities.
 topicId: product-updates
 badge: PRODUCT NOTES
-eyebrow: PRODUCT UPDATES
+category: Product Updates
 readTime: 3 min read
 iconKey: iconRefreshCover
 publishedAt: 2026-11-15

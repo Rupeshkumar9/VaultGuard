@@ -1,0 +1,15 @@
+{
+  "appId": "com.vaultguard.app",
+  "appName": "VaultGuard",
+  "webDir": "web-dist",
+  "bundledWebRuntime": false,
+  "android": {
+    "loggingBehavior": "none",
+    "path": "."
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

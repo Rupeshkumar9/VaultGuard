@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 import { marketingAssets } from '../Assets/marketing';
 import MarketingHeader from '../components/marketing/MarketingHeader';
 import MarketingFooter from '../components/marketing/MarketingFooter';

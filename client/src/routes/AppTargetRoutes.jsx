@@ -1,7 +1,7 @@
 /* global chrome */
 
 import { useEffect } from 'react';
-import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router';
 import { AuthProvider } from '../contexts/AuthContext';
 import { CryptoProvider } from '../contexts/CryptoContext';
 import { VaultProvider } from '../contexts/VaultContext';

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const srcDir = path.resolve(__dirname, 'dist');
+const srcDir = path.resolve(__dirname, 'dist-extension');
 const extensionDir = path.resolve(__dirname, '../extension');
 const reactDistDir = path.join(extensionDir, 'react-dist');
 const repoDir = path.resolve(__dirname, '..');
@@ -81,7 +81,7 @@ try {
   fs.rmSync(reactDistDir, { recursive: true, force: true });
   fs.mkdirSync(reactDistDir, { recursive: true });
   fs.cpSync(srcDir, reactDistDir, { recursive: true });
-  console.log('\n✨ Copied client/dist to extension/react-dist.');
+  console.log('\n✨ Copied extension UI bundle to extension/react-dist.');
 
   // Package the complete, freshly built extension for each browser.
   for (const archive of archives) {
@@ -93,4 +93,6 @@ try {
 } catch (err) {
   console.error('❌ Failed to copy built assets or create extension archives:', err);
   process.exit(1);
+} finally {
+  fs.rmSync(srcDir, { recursive: true, force: true });
 }

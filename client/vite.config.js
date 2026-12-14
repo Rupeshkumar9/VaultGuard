@@ -4,42 +4,11 @@ import { fileURLToPath } from 'url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { parseMarkdownDocument } from './src/utils/frontmatter.js';
+import { parseBlogMarkdown, readBlogIndex } from './blogContentLoader.js';
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const blogContentDir = path.resolve(currentDir, 'src/content/blog');
-
-function readBlogIndex() {
-  if (!fs.existsSync(blogContentDir)) return [];
-
-  const files = fs
-    .readdirSync(blogContentDir)
-    .filter((fileName) => fileName.endsWith('.md'))
-    .sort();
-
-  const posts = files.map((fileName) => {
-    const raw = fs.readFileSync(path.join(blogContentDir, fileName), 'utf-8');
-    const { meta } = parseMarkdownDocument(raw);
-    const fallbackSlug = fileName.replace(/\.md$/, '');
-    return {
-      fileName,
-      slug: String(meta.slug || fallbackSlug),
-      title: String(meta.title || fallbackSlug),
-      summary: String(meta.summary || ''),
-      topicId: String(meta.topicId || 'security-guides'),
-      badge: String(meta.badge || 'JOURNAL'),
-      eyebrow: String(meta.eyebrow || 'ARTICLE'),
-      ctaLabel: String(meta.ctaLabel || 'Read article'),
-      readTime: String(meta.readTime || '4 min read'),
-      iconKey: String(meta.iconKey || 'iconShieldCover'),
-      publishedAt: String(meta.publishedAt || '2026-01-01'),
-      featured: Boolean(meta.featured),
-    };
-  });
-
-  posts.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
-  return posts;
-}
+const capacitorStubPath = path.resolve(currentDir, 'src/services/capacitorStub.js');
 
 function blogIndexPlugin() {
   const virtualId = 'virtual:blog-index';
@@ -53,7 +22,13 @@ function blogIndexPlugin() {
     },
     load(id) {
       if (id === resolvedVirtualId) {
-        return `export default ${JSON.stringify(readBlogIndex())};`;
+        return `export default ${JSON.stringify(readBlogIndex(blogContentDir))};`;
+      }
+      if (id.endsWith('.md?blog-body')) {
+        const filePath = id.slice(0, -'?blog-body'.length);
+        const raw = fs.readFileSync(filePath, 'utf-8');
+        const { body } = parseBlogMarkdown(raw);
+        return `export default ${JSON.stringify(body)};`;
       }
       return null;
     },
@@ -64,8 +39,12 @@ function blogIndexPlugin() {
         const mod = server.moduleGraph.getModuleById(resolvedVirtualId);
         if (mod) {
           server.moduleGraph.invalidateModule(mod);
-          server.ws.send({ type: 'full-reload' });
         }
+        const bodyMod = server.moduleGraph.getModuleById(`${filePath}?blog-body`);
+        if (bodyMod) {
+          server.moduleGraph.invalidateModule(bodyMod);
+        }
+        server.ws.send({ type: 'full-reload' });
       };
       server.watcher.on('add', reload);
       server.watcher.on('change', reload);
@@ -74,25 +53,66 @@ function blogIndexPlugin() {
   };
 }
 
-// https://vite.dev/config/
-export default defineConfig({
-  base: './',
-  plugins: [
-    blogIndexPlugin(),
-    react(),
-    tailwindcss(),
-  ],
-  build: {
-    outDir: 'dist',
-    emptyOutDir: true,
-  },
-  server: {
-    proxy: {
-      '/api': {
-        target: 'http://localhost:5000',
-        changeOrigin: true,
-        secure: false,
+function targetEntryPlugin(isAppTarget) {
+  return {
+    name: 'vaultguard-target-entry',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        if (!isAppTarget) return html;
+        return html
+          .replace('/src/main.jsx', '/src/entry-app.jsx')
+          .replace('<title>VaultGuard - Password Manager</title>', '<title>VaultGuard — Dashboard</title>');
       },
     },
-  },
+  };
+}
+
+// https://vite.dev/config/
+export default defineConfig(({ mode }) => {
+  const isExtensionBuild = mode === 'extension';
+  const isAndroidBuild = mode === 'android';
+  const isAppTarget = isExtensionBuild || isAndroidBuild;
+
+  const outDir = isAndroidBuild
+    ? path.resolve(currentDir, '../android/web-dist')
+    : isExtensionBuild
+      ? 'dist-extension'
+      : 'dist';
+
+  const capacitorAlias = isAndroidBuild
+    ? {
+        '@capacitor/core': path.resolve(currentDir, '../android/node_modules/@capacitor/core'),
+        '@capacitor/app': path.resolve(currentDir, '../android/node_modules/@capacitor/app'),
+      }
+    : {
+        '@capacitor/core': capacitorStubPath,
+        '@capacitor/app': capacitorStubPath,
+      };
+
+  return {
+    base: isAppTarget ? './' : '/',
+    plugins: [
+      !isAppTarget && blogIndexPlugin(),
+      targetEntryPlugin(isAppTarget),
+      react(),
+      tailwindcss(),
+    ].filter(Boolean),
+    resolve: {
+      alias: capacitorAlias,
+    },
+    build: {
+      outDir,
+      emptyOutDir: true,
+    },
+    server: {
+      proxy: {
+        '/api': {
+          target: 'http://localhost:5000',
+          changeOrigin: true,
+          secure: false,
+        },
+      },
+    },
+  };
 });

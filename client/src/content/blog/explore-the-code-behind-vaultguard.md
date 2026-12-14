@@ -4,7 +4,7 @@ title: Explore the code behind VaultGuard
 summary: A guided look at the client, security services, and ways to contribute.
 topicId: open-source
 badge: OPEN SOURCE
-eyebrow: OPEN SOURCE
+category: Open Source
 readTime: 6 min read
 iconKey: iconCodeCover
 publishedAt: 2026-11-10

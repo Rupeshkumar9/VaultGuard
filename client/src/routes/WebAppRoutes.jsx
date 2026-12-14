@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router';
 import { AuthProvider } from '../contexts/AuthContext';
 import { CryptoProvider } from '../contexts/CryptoContext';
 import { VaultProvider } from '../contexts/VaultContext';

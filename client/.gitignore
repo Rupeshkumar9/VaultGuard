@@ -9,7 +9,9 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-extension
 dist-ssr
+dist-ssg
 *.local
 .env*
 .env.development

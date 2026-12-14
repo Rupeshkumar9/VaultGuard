@@ -162,9 +162,3 @@ export const FAQ_ITEMS = [
     answer: 'Yes. The password generator is available directly from the vault interface.',
   },
 ];
-
-export const BLOG_TOPICS = [
-  { id: 'security-guides', label: 'Security guides' },
-  { id: 'product-updates', label: 'Product updates' },
-  { id: 'open-source', label: 'Open source' },
-];

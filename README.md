@@ -18,28 +18,6 @@ Want to explore VaultGuard without creating a new account? Use the public test a
 
 You can also create your own account using the **Sign Up** option to test VaultGuard independently.
 
-### ⚠️ Beta Notice
-
-VaultGuard is currently in beta and is primarily intended as a demonstration and testing project. While it implements the core features and security architecture of a modern password manager, it should not yet be used to store real-world sensitive credentials.
-
-
----
-
-## 🧪 Test / Play Account
-
-Want to explore VaultGuard without creating a new account? Use the public test account below:
-
-**Email:** `john@gmail.com`  
-**Password:** `Mfd2AVwi231tWMYv`
-
-> **Note:** This is a public test account intended only for exploring and testing VaultGuard. Do not store any real passwords, personal information, financial data, or other sensitive credentials in this account.
-
-You can also create your own account using the **Sign Up** option to test VaultGuard independently.
-
-### ⚠️ Beta Notice
-
-VaultGuard is currently in beta and is primarily intended as a demonstration and testing project. While it implements the core features and security architecture of a modern password manager, it should not yet be used to store real-world sensitive credentials.
-
 ---
 
 ## 🚀 Key Architectural Pillars
@@ -77,9 +55,9 @@ The codebase is organized as a clean, decoupled multi-project workspace:
 
 ```
 VaultGuard/
-├── client/          # Vite + React.js + Tailwind CSS Web Client
-│   ├── android/     # Capacitor-generated Android Native Project
+├── client/          # Vite + React.js + Tailwind CSS Web & Shared App UI
 │   └── src/         # React Components, Contexts, Hooks, and Services
+├── android/         # Capacitor + Android Native Project (independent from client/)
 ├── server/          # Node.js + Express.js + MongoDB API Backend
 │   ├── models/      # MongoDB Mongoose Schemas (User & Vault entries)
 │   └── routes/      # Secure JWT Auth & soft-delete Trash routes
@@ -209,20 +187,21 @@ Follow these steps to run VaultGuard locally on your machine.
 
 ### 4. Compiling and Installing the Android Mobile App
 
-1. Build the React web client and sync the assets to Capacitor:
+1. Build the Android-only React bundle and sync the assets to Capacitor:
    ```bash
-   cd client
+   cd android
+   npm install
    npm run build
-   npx cap sync android
    ```
+   *(Or from `client/`: `npm run build:android`.)*
 2. **Compile the APK**:
    * **Option A: Android Studio (Recommended)**:
      * Open Android Studio.
-     * Select **Open an Existing Project** and choose the `client/android` folder.
+     * Select **Open an Existing Project** and choose the root `android` folder.
      * Wait for Gradle sync to complete, then go to **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
-     * The compiled APK will be located under: `client/android/app/build/outputs/apk/debug/app-debug.apk`.
+     * The compiled APK will be located under: `android/app/build/outputs/apk/debug/app-debug.apk`.
    * **Option B: Command Line (Android SDK)**:
-     * Navigate to the `client/android` directory:
+     * Navigate to the root `android` directory:
        ```bash
        cd android
        ```

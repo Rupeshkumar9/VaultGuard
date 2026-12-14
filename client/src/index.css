@@ -77,3 +77,42 @@
   background: hsl(175, 80%, 50%);
 }
 
+/* Syntax highlighting for rehype-highlight markdown code blocks */
+.hljs-comment,
+.hljs-quote {
+  color: #6f808d;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #1ad5e6;
+}
+
+.hljs-string,
+.hljs-doctag,
+.hljs-regexp {
+  color: #6ee7b7;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable {
+  color: #f4b942;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-selector-id,
+.hljs-built_in {
+  color: #7ec0ff;
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-property {
+  color: #a7a0ff;
+}
+

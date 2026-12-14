@@ -27,6 +27,7 @@ export const clearToken = () => {
  * @param {string} endpoint - API path (e.g. '/auth/opaque/login/start')
  * @param {object} options - Fetch options
  */
+
 const request = async (endpoint, options = {}) => {
   // Resolve API base URL strictly from Vite's environment variables
   let apiBase = import.meta.env.VITE_API_URL || '';

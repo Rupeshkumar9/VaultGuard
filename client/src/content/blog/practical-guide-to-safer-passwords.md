@@ -4,7 +4,7 @@ title: A practical guide to safer passwords
 summary: Simple habits for creating, organizing, and maintaining credentials you use every day.
 topicId: security-guides
 badge: SECURITY GUIDES
-eyebrow: SECURITY GUIDE
+category: Security Guides
 readTime: 4 min read
 iconKey: iconShieldCover
 publishedAt: 2026-11-18

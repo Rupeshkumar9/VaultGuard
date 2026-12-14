@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router';
 import MarketingHeader from '../components/marketing/MarketingHeader';
 import MarketingFooter from '../components/marketing/MarketingFooter';
 import BlogCoverArt from '../components/marketing/BlogCoverArt';
 import { MarkdownContent } from '../utils/markdown';
 import {
+  formatBlogDate,
   getAllBlogPosts,
   getBlogPostMeta,
   getEmbeddedBlogPost,
+  getPostCategoryEntries,
   loadBlogPost,
 } from '../utils/blogLoader';
 
@@ -61,6 +63,8 @@ export default function BlogPostPage({ initialPost = null }) {
       .slice(0, 2);
   }, [slug]);
 
+  const categoryEntries = meta ? getPostCategoryEntries(meta) : [];
+
   if (!meta) {
     return (
       <div className="min-h-screen w-full bg-vg-canvas text-vg-text-primary flex flex-col">
@@ -104,10 +108,39 @@ export default function BlogPostPage({ initialPost = null }) {
               </Link>
 
               <div className="space-y-3.5">
-                <p className="text-[10px] font-semibold tracking-[1.1px] text-vg-teal uppercase">
-                  {meta.eyebrow} &nbsp;·&nbsp; {meta.readTime}
-                  {meta.publishedAt ? ` · ${meta.publishedAt}` : ''}
-                </p>
+                <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-[1.1px] uppercase">
+                  {categoryEntries.map((cat, idx) => (
+                    <span key={cat.id} className="inline-flex items-center gap-2">
+                      {idx > 0 && <span className="text-vg-text-muted">/</span>}
+                      <Link
+                        to={`/blog?category=${cat.id}`}
+                        className="text-vg-teal hover:underline"
+                      >
+                        {cat.label}
+                      </Link>
+                    </span>
+                  ))}
+                  <span className="text-vg-text-muted">·</span>
+                  <span className="text-vg-text-muted font-medium normal-case tracking-normal text-[12px]">
+                    {meta.readTime}
+                  </span>
+                  {meta.publishedAt && (
+                    <>
+                      <span className="text-vg-text-muted">·</span>
+                      <span className="text-vg-text-muted font-medium normal-case tracking-normal text-[12px]">
+                        {formatBlogDate(meta.publishedAt)}
+                      </span>
+                    </>
+                  )}
+                  {meta.author && (
+                    <>
+                      <span className="text-vg-text-muted">·</span>
+                      <span className="text-vg-text-muted font-medium normal-case tracking-normal text-[12px]">
+                        {meta.author}
+                      </span>
+                    </>
+                  )}
+                </div>
 
                 <h1 className="text-[32px] sm:text-[42px] lg:text-[46px] font-extrabold leading-[1.12] tracking-tight text-vg-text-primary">
                   {meta.title}
@@ -118,7 +151,14 @@ export default function BlogPostPage({ initialPost = null }) {
                 </p>
               </div>
 
-              <BlogCoverArt iconKey={meta.iconKey} badge={meta.badge} size="featured" />
+              <BlogCoverArt
+                topicId={meta.topicId}
+                iconKey={meta.iconKey}
+                badge={meta.badge}
+                coverImage={meta.coverImage}
+                title={meta.title}
+                size="featured"
+              />
             </div>
           </header>
 
@@ -142,28 +182,28 @@ export default function BlogPostPage({ initialPost = null }) {
         {relatedPosts.length > 0 && (
           <section className="w-full bg-vg-canvas py-12 lg:py-14">
             <div className="mx-auto max-w-[920px] px-5 md:px-10 space-y-5">
-              <p className="text-[10px] font-semibold tracking-[1.1px] text-vg-teal uppercase">
+              <p className="text-[11px] font-semibold tracking-[1.1px] text-vg-teal uppercase">
                 MORE FROM THE JOURNAL
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {relatedPosts.map((related) => (
                   <Link
-                    key={related.slug}
+                    key={related.fileName || related.slug}
                     to={`/blog/${related.slug}`}
                     className="group flex flex-col justify-between gap-2.5 rounded-[16px] border border-vg-border bg-vg-surface p-5 hover:border-vg-teal/60 transition-colors"
                   >
                     <div className="space-y-1.5">
-                      <p className="text-[9px] font-semibold tracking-[1.1px] text-vg-teal uppercase">
-                        {related.eyebrow}
+                      <p className="text-[12px] text-vg-text-muted">
+                        {formatBlogDate(related.publishedAt)} · {related.readTime}
                       </p>
                       <h2 className="text-[17px] font-semibold text-vg-text-primary group-hover:text-vg-teal transition-colors">
                         {related.title}
                       </h2>
-                      <p className="text-[12px] leading-[1.55] text-vg-text-secondary">
+                      <p className="text-[13px] leading-[1.55] text-vg-text-secondary">
                         {related.summary}
                       </p>
                     </div>
-                    <span className="pt-1 text-[12px] font-semibold text-vg-teal">
+                    <span className="pt-1 text-[13px] font-semibold text-vg-teal">
                       Read article &nbsp;→
                     </span>
                   </Link>

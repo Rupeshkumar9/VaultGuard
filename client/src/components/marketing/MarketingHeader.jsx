@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { X } from 'lucide-react';
 import { marketingAssets } from '../../Assets/marketing';
 import { GITHUB_REPO_URL } from '../../data/marketingContent';
@@ -21,20 +21,20 @@ export default function MarketingHeader({ variant = 'product' }) {
     };
   }, []);
 
-  const navLinks =
-    variant === 'blog'
-      ? [
-          { label: 'Product', to: '/', type: 'route' },
-          { label: 'Security', to: '/#security', type: 'route' },
-          { label: 'Blog', to: '/blog', type: 'route', active: true },
-          { label: 'GitHub', href: GITHUB_REPO_URL, type: 'external' },
-        ]
-      : [
-          { label: 'Features', href: '#features', type: 'hash' },
-          { label: 'Security', href: '#security', type: 'hash' },
-          { label: 'Platforms', href: '#platforms', type: 'hash' },
-          { label: 'Blog', to: '/blog', type: 'route' },
-        ];
+  const isBlogVariant = variant === 'blog';
+  const navLinks = [
+    isBlogVariant
+      ? { label: 'Features', to: '/#features', type: 'route' }
+      : { label: 'Features', href: '#features', type: 'hash' },
+    isBlogVariant
+      ? { label: 'Security', to: '/#security', type: 'route' }
+      : { label: 'Security', href: '#security', type: 'hash' },
+    isBlogVariant
+      ? { label: 'Platforms', to: '/#platforms', type: 'route' }
+      : { label: 'Platforms', href: '#platforms', type: 'hash' },
+    { label: 'Blog', to: '/blog', type: 'route', active: isBlogVariant },
+    { label: 'GitHub', href: GITHUB_REPO_URL, type: 'external' },
+  ];
 
   const authAction = isLoggedIn
     ? { label: 'Dashboard', to: '/dashboard' }

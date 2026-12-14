@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 
 const ROUTE_TITLES = {
   '/blog': 'The VaultGuard Journal — Security Guides & Product Updates',

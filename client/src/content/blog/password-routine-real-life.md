@@ -4,8 +4,7 @@ title: Build a password routine that works in real life.
 summary: A practical starting point for creating, organizing, and maintaining the credentials you rely on every day.
 topicId: security-guides
 badge: SECURITY GUIDES
-eyebrow: FEATURED GUIDE
-ctaLabel: Explore the security guides
+category: Security Guides
 readTime: 5 min read
 iconKey: iconKeyCover
 publishedAt: 2026-11-20

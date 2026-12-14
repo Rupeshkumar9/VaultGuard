@@ -8,7 +8,9 @@ node_modules/
 
 # Production/build directories
 dist/
+dist-extension/
 dist-ssr/
+dist-ssg/
 
 # Logs
 logs
@@ -43,6 +45,9 @@ platform-tools.zip
 # Extension bundles embed private build-time URLs and must stay untracked
 extension/react-dist/
 extension/worker-dist/
+
+# Android compiled web bundle copied by Vite before cap sync
+android/web-dist/
 
 # extension build zip files
 VaultGuard_chrome_latest_ext.zip
