@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { useNavigate, Link } from 'react-router';
 import { useAuth } from '../contexts/AuthContext';
 import { isExtension, isNative } from '../utils/platform';
@@ -197,7 +198,18 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen bg-bg-dark flex flex-col items-center justify-center px-4 py-12">
-      <div className="max-w-md w-full p-8 rounded-2xl bg-surface-dark border border-border-dark shadow-2xl space-y-8 backdrop-blur-xl">
+      <div className="max-w-md w-full space-y-4">
+        {!isNative && (
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-sm font-medium text-text-secondary hover:text-accent-teal transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Home</span>
+          </Link>
+        )}
+
+        <div className="w-full p-8 rounded-2xl bg-surface-dark border border-border-dark shadow-2xl space-y-8 backdrop-blur-xl">
         
         {/* Title */}
         <div className="text-center space-y-2">
@@ -334,6 +346,7 @@ export default function RegisterPage() {
           </p>
 
 
+        </div>
         </div>
       </div>
     </div>
